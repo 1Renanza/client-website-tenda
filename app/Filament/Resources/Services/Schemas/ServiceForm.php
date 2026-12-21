@@ -313,6 +313,12 @@ class ServiceForm
                                     ->placeholder('Minimal sewa atau keterangan tambahan')
                                     ->columnSpanFull()
                                     ->helperText('Catatan tambahan untuk item harga ini.'),
+                                TextInput::make('bulk_discount_note')
+                                    ->label('Badge Diskon Beli Banyak (Opsional)')
+                                    ->maxLength(255)
+                                    ->placeholder('Beli 5 unit lebih, diskon 10%')
+                                    ->columnSpanFull()
+                                    ->helperText('Tampil sebagai badge di samping nama item. Kosongkan bila tidak ada potongan.'),
                                 Toggle::make('is_popular')
                                     ->label('Paling Dipilih (Populer)')
                                     ->default(false)

@@ -56,8 +56,13 @@
 
                 <ul class="relative size-full" aria-live="polite">
                     @foreach ($services as $index => $service)
+                        @php
+                            $carouselPrice = $service->starting_price !== null
+                                ? 'Rp '.number_format((int) $service->starting_price, 0, ',', '.')
+                                : ($service->show_price ?: 'Hubungi kami');
+                        @endphp
                         <li class="absolute top-1/2 left-1/2 w-[280px] sm:w-[410px]" data-carousel-item data-category="{{ $service->category?->slug ?? '' }}"
-                            data-kicker="{{ $service->kicker }}" data-name="{{ $service->name }}" data-price="Rp {{ number_format((int) $service->starting_price, 0, ',', '.') }}"
+                            data-kicker="{{ $service->kicker }}" data-name="{{ $service->name }}" data-price="{{ $carouselPrice }}"
                             data-unit="/ {{ $service->unit }} · {{ $service->summary }}" data-url="{{ route('services.show', $service->slug) }}">
                             <button type="button" class="group relative block h-[380px] w-full overflow-hidden rounded-[28px] bg-ink text-left shadow-[0_30px_60px_-25px_rgba(17,18,20,0.5)] sm:h-[530px]" data-carousel-select="{{ $index }}" aria-label="Tampilkan {{ $service->name }}">
                                 <x-site.image :path="$service->image" alt="{{ $service->image_alt ?: $service->name }}" width="820" height="1060" class="size-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" sizes="(min-width: 640px) 410px, 280px" />
@@ -78,7 +83,12 @@
                     <div class="relative mx-auto max-w-[840px]">
                         <p class="text-[13px] font-bold tracking-[0.18em] text-muted/80 uppercase" data-carousel-kicker>{{ $firstService->kicker }}</p>
                         <h3 class="mt-3 text-[40px] font-medium tracking-[-0.03em] sm:text-5xl" data-carousel-name>{{ $firstService->name }}</h3>
-                        <p class="mt-3 text-[15px] text-muted">{{ $catalog['starting_prefix'] ?? 'Mulai' }} <span class="text-2xl font-bold text-brand" data-carousel-price>Rp {{ number_format((int) $firstService->starting_price, 0, ',', '.') }}</span> <span data-carousel-unit>/ {{ $firstService->unit }} · {{ $firstService->summary }}</span></p>
+                        @php
+                            $firstCarouselPrice = $firstService->starting_price !== null
+                                ? 'Rp '.number_format((int) $firstService->starting_price, 0, ',', '.')
+                                : ($firstService->show_price ?: 'Hubungi kami');
+                        @endphp
+                        <p class="mt-3 text-[15px] text-muted">{{ $catalog['starting_prefix'] ?? 'Mulai' }} <span class="text-2xl font-bold text-brand" data-carousel-price>{{ $firstCarouselPrice }}</span> <span data-carousel-unit>/ {{ $firstService->unit }} · {{ $firstService->summary }}</span></p>
 
                         <button type="button" data-carousel-prev class="absolute top-1/2 left-0 hidden size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-white transition-colors hover:border-ink md:grid lg:-translate-x-full" aria-label="Sebelumnya"><x-icon name="arrow-left" class="size-5" /></button>
                         <button type="button" data-carousel-next class="absolute top-1/2 right-0 hidden size-14 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand md:grid lg:translate-x-full" aria-label="Berikutnya"><x-icon name="arrow-right" class="size-5" /></button>

@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'package_price',
     'unit',
     'price_note',
+    'bulk_discount_note',
     'is_popular',
     'is_negotiable',
     'sort_order',

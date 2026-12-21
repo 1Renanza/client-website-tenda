@@ -227,7 +227,7 @@
                 <div class="relative rounded-[32px] bg-brand px-6 py-8 sm:px-8 sm:py-14" data-reveal>
                     <div class="flex flex-col" role="tablist" aria-label="Pilih layanan" aria-orientation="vertical">
                         @foreach ($services as $service)
-                            <button type="button" role="tab" id="tab-{{ $service->slug }}" aria-controls="panel-{{ $service->slug }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" tabindex="{{ $loop->first ? '0' : '-1' }}" data-tab
+                            <button type="button" role="tab" id="tab-{{ $service->slug }}" aria-controls="panel-{{ $service->slug }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}" data-href="{{ route('services.show', $service->slug) }}" tabindex="{{ $loop->first ? '0' : '-1' }}" data-tab
                                 class="group flex items-center justify-between border-b border-white/25 py-4 text-left text-xl text-white/80 transition-colors last:border-b-0 hover:text-white aria-selected:font-bold aria-selected:text-white">
                                 {{ $service->short_name ?: $service->name }}
                                 <span class="grid size-12 scale-50 place-items-center rounded-full bg-white text-brand opacity-0 transition-all duration-300 group-aria-selected:scale-100 group-aria-selected:opacity-100" aria-hidden="true">

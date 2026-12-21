@@ -120,6 +120,13 @@
         @apply bg-brand text-white;
     }
 
+    button:not(:disabled),
+    [role='button']:not([aria-disabled='true']),
+    summary,
+    select {
+        cursor: pointer;
+    }
+
     :focus-visible {
         @apply outline-2 outline-offset-2 outline-brand;
     }

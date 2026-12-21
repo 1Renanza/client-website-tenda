@@ -528,7 +528,13 @@ function initTabs() {
         };
 
         tabs.forEach((tab, index) => {
-            tab.addEventListener('click', () => select(index));
+            tab.addEventListener('click', () => {
+                if (tab.getAttribute('aria-selected') === 'true' && tab.dataset.href) {
+                    window.location.href = tab.dataset.href;
+                    return;
+                }
+                select(index);
+            });
             tab.addEventListener('mouseenter', () => window.matchMedia('(hover: hover)').matches && select(index));
             tab.addEventListener('keydown', (event) => {
                 const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
