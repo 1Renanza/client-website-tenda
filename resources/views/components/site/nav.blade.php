@@ -21,11 +21,7 @@
     data-menu-open="false">
     <div data-menu-backdrop class="pointer-events-none fixed inset-0 bg-ink/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 ease-out md:hidden" aria-hidden="true"></div>
 
-    <div data-nav-inner @class([
-        'relative transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        'px-7 pt-8 sm:px-12 sm:pt-14 lg:px-[60px]' => $dark,
-        'mx-auto max-w-[1600px] px-4 pt-5 sm:px-6 sm:pt-7 lg:px-10' => ! $dark,
-    ])>
+    <div data-nav-inner class="relative px-7 pt-8 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-12 sm:pt-14 lg:px-[60px]">
         <div class="relative">
             <nav data-nav-bar class="pointer-events-auto flex items-center justify-between gap-6 rounded-full transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" aria-label="Navigasi utama">
                 <x-site.logo :dark="$dark" />
