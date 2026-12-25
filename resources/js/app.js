@@ -32,13 +32,6 @@ function initMobileMenu() {
         const applyThemeLayout = (dark) => {
             nav.dataset.dark = String(dark);
             nav.classList.toggle('h-0', dark);
-
-            if (inner) {
-                ['px-7', 'pt-8', 'sm:px-12', 'sm:pt-14', 'lg:px-[60px]'].forEach((c) => inner.classList.toggle(c, dark));
-                ['mx-auto', 'max-w-[1600px]', 'px-4', 'pt-5', 'sm:px-6', 'sm:pt-7', 'lg:px-10'].forEach((c) =>
-                    inner.classList.toggle(c, !dark),
-                );
-            }
         };
 
         const syncBarState = () => {
@@ -48,10 +41,8 @@ function initMobileMenu() {
             nav.dataset.menuOpen = String(isOpen);
 
             if (inner) {
-                inner.classList.toggle('-translate-y-5', isDark && isScrolled);
-                inner.classList.toggle('sm:-translate-y-10', isDark && isScrolled);
-                inner.classList.toggle('-translate-y-2', !isDark && isScrolled);
-                inner.classList.toggle('sm:-translate-y-3', !isDark && isScrolled);
+                inner.classList.toggle('-translate-y-5', isScrolled);
+                inner.classList.toggle('sm:-translate-y-10', isScrolled);
             }
 
             if (bar) {
